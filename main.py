@@ -12,7 +12,8 @@ LINE = "After 41,000 tokens and nine \u2018final\u2019 versions, it won $0.20 \u
 
 
 def main():
-    line = LINE.strip()
+    # Collapse any accidental double spaces so the line stays one tight line.
+    line = " ".join(LINE.strip().split())
     assert 1 <= len(line) <= 200, f"line must be 1-200 characters, got {len(line)}"
     assert "\n" not in line, "entry must be a single line"
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
